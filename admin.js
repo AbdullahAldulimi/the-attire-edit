@@ -845,7 +845,199 @@ function renderDresses() {
 $("dress-search").addEventListener(
     "input", renderDresses
 );
+let dressPhotos = [];
+let uploadingPhotos = false;
 
+function renderPhotoPreviews() {
+    $("photo-count").textContent =
+        `${dressPhotos.length} photos`;
+
+    $("dress-image").value = dressPhotos[0] || "";
+
+    $("photo-preview-grid").innerHTML =
+        dressPhotos.map((path, index) => `
+            <div class="photo-preview-card">
+
+                <img src="${safeImage(path)}"
+                     alt="Dress photo ${index + 1}">
+
+                <span class="photo-label">
+                    ${index === 0 ? "COVER PHOTO" : `PHOTO ${index + 1}`}
+                </span>
+
+                <div class="photo-actions">
+
+                    ${index !== 0 ? `
+                        <button type="button"
+                            data-cover-photo="${index}">
+                            Set Cover
+                        </button>
+                    ` : ""}
+
+                    <button type="button"
+                        data-remove-photo="${index}">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+        `).join("");
+}
+
+$("photo-preview-grid").addEventListener("click", event => {
+    if (uploadingPhotos || !authorised) return;
+
+    const cover = event.target.closest("[data-cover-photo]");
+    const remove = event.target.closest("[data-remove-photo]");
+
+    if (cover) {
+        const index = Number(cover.dataset.coverPhoto);
+        const photo = dressPhotos.splice(index, 1)[0];
+
+        dressPhotos.unshift(photo);
+    }
+
+    if (remove) {
+        const index = Number(remove.dataset.removePhoto);
+        dressPhotos.splice(index, 1);
+    }
+
+    renderPhotoPreviews();
+});
+
+async function uploadDressPhotos(files) {
+    if (!authorised || uploadingPhotos) return;
+    if (!files.length) return;
+
+    uploadingPhotos = true;
+
+    const saveButton = $("dress-form")
+        .querySelector('button[type="submit"]');
+
+    const allowedTypes = {
+        "image/jpeg": "jpg",
+        "image/png": "png",
+        "image/webp": "webp"
+    };
+
+    saveButton.disabled = true;
+    $("browse-photos").disabled = true;
+    $("photo-error").textContent = "";
+    $("upload-progress").hidden = false;
+    $("upload-progress-bar").style.width = "0%";
+
+    try {
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            if (!allowedTypes[file.type]) {
+                throw new Error(
+                    "Only JPG, PNG and WEBP photos are supported."
+                );
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                throw new Error(
+                    "Each photo must be smaller than 10 MB."
+                );
+            }
+        }
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            $("upload-status").textContent =
+                `Uploading photo ${i + 1} of ${files.length}...`;
+
+            const extension = allowedTypes[file.type];
+
+            const path =
+                `collection/${crypto.randomUUID()}.${extension}`;
+
+            const { error } = await db.storage
+                .from("dress-images")
+                .upload(path, file, {
+                    contentType: file.type,
+                    upsert: false
+                });
+
+            if (error) throw error;
+
+            if (!authorised || !$("dress-modal").open) {
+                throw new Error("Upload session closed.");
+            }
+
+            const { data } = db.storage
+                .from("dress-images")
+                .getPublicUrl(path);
+
+            dressPhotos.push(data.publicUrl);
+
+            $("upload-progress-bar").style.width =
+                `${((i + 1) / files.length) * 100}%`;
+
+            renderPhotoPreviews();
+        }
+
+        $("upload-status").textContent =
+            "Photos uploaded successfully.";
+
+        toast("Photos uploaded. Save the dress to publish.");
+
+    } catch (error) {
+        $("photo-error").textContent = error.message;
+
+        $("upload-status").textContent =
+            "Upload stopped.";
+
+    } finally {
+        uploadingPhotos = false;
+        saveButton.disabled = false;
+        $("browse-photos").disabled = false;
+        $("dress-photo-input").value = "";
+    }
+}
+
+$("browse-photos").addEventListener("click", () => {
+    $("dress-photo-input").click();
+});
+
+$("dress-photo-input").addEventListener("change", event => {
+    uploadDressPhotos([...event.target.files]);
+});
+
+const photoDropZone = $("photo-drop-zone");
+
+photoDropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    photoDropZone.classList.add("dragging");
+});
+
+photoDropZone.addEventListener("dragleave", () => {
+    photoDropZone.classList.remove("dragging");
+});
+
+photoDropZone.addEventListener("drop", event => {
+    event.preventDefault();
+
+    photoDropZone.classList.remove("dragging");
+
+    uploadDressPhotos([...event.dataTransfer.files]);
+});
+
+$("dress-modal").addEventListener("cancel", event => {
+    if (uploadingPhotos) event.preventDefault();
+});
+
+$("dress-modal")
+    .querySelector("[data-close-modal]")
+    .addEventListener("click", event => {
+        if (uploadingPhotos) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+        }
+    }, true);
 function openDressModal(dress = null) {
     $("dress-form").reset();
     $("dress-error").textContent = "";
