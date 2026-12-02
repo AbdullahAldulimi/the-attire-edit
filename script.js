@@ -1,1294 +1,1653 @@
-
 // ==================================================
-// THE ATTIRE EDIT
-// The Edit for Every Occasion
-// Version 2.0
+// THE ATTIRE EDIT — VERSION 2.2
+// Full catalogue and live availability
 // ==================================================
 
-const INSTAGRAM = "https://www.instagram.com/theattire.edit/";
-const IMAGE_PATH = "assets/images/";
+(() => {
+    "use strict";
 
-// ==================================================
-// VERIFIED DRESS COLLECTION
-// ==================================================
+    const INSTAGRAM =
+        "https://www.instagram.com/theattire.edit/";
 
-const dresses = [
-    {
-        id: 1,
-        name: "Agnetha Maxi",
-        colour: "Leopard",
-        size: "XS",
-        price: 70,
-        file: "agnetha-maxi",
-        photos: 3
-    },
-    {
-        id: 2,
-        name: "Ella Maxi",
-        colour: "Olive Green",
-        size: "XS",
-        price: 110,
-        file: "lia-maxi",
-        photos: 4
-    },
-    {
-        id: 3,
-        name: "Gia Maxi",
-        colour: "Cherry Lacquer",
-        size: "S",
-        price: 80,
-        file: "gia-maxi",
-        photos: 3
-    },
-    {
-        id: 4,
-        name: "Veneda Maxi",
-        colour: "Cherry Lacquer",
-        size: "XS",
-        price: 65,
-        file: "burgundy-halter-maxi",
-        photos: 3
-    },
-    {
-        id: 5,
-        name: "Junipia Maxi",
-        colour: "Chocolate",
-        size: "S",
-        price: 60,
-        file: "junipia-maxi",
-        photos: 3
-    },
-    {
-        id: 6,
-        name: "Tamara Maxi",
-        colour: "Burgundy",
-        size: "S",
-        price: 115,
-        file: "red-patterned-corset-maxi",
-        photos: 3
-    },
-    {
-        id: 7,
-        name: "The Cinched Lace Corset Maxi",
-        colour: "Yellow",
-        size: "6",
-        price: 50,
-        file: "yellow-corset-maxi",
-        photos: 3
-    },
-    {
-        id: 8,
-        name: "Sandra Corset Maxi",
-        colour: "Leopard",
-        size: "6",
-        price: 50,
-        file: "leopard-corset-maxi",
-        photos: 3
-    },
-    {
-        id: 9,
-        name: "Sandra Corset Plunge Mini",
-        colour: "Brown",
-        size: "8",
-        price: 40,
-        file: "sandra-plunge-mini",
-        photos: 3
-    },
-    {
-        id: 10,
-        name: "Sandra Corset Mini",
-        colour: "Brown",
-        size: "10",
-        price: 40,
-        file: "sandra-mini",
-        photos: 3
-    },
-    {
-        id: 11,
-        name: "Delilah Maxi",
-        colour: "Blush",
-        size: "M",
-        price: 50,
-        file: "delilah-maxi",
-        photos: 4
-    },
-    {
-        id: 12,
-        name: "Jovanna Mini",
-        colour: "Plum Brown",
-        size: "S",
-        price: 40,
-        file: "asymmetric-mini",
-        photos: 3
-    },
-    {
-        id: 13,
-        name: "Oxa Eliana Corset",
-        brand: "Oxa",
-        colour: "White",
-        size: "XS–S",
-        price: 450,
-        file: "eliana-corset",
-        photos: 3
-    },
-    {
-        id: 14,
-        name: "Oxa Elle Corset",
-        brand: "Oxa",
-        colour: "Blue",
-        size: "XS–S",
-        price: 320,
-        file: "ele-corset",
-        photos: 3
-    },
-    {
-        id: 15,
-        name: "Sana The Label Rosalie",
-        brand: "Sana The Label",
-        colour: "Burgundy",
-        size: "S–M",
-        price: 95,
-        file: "rosalie",
-        photos: 3
-    },
-    {
-        id: 16,
-        name: "Off Shoulder Diamanté Maxi",
-        colour: "Grey",
-        size: "XXS–XS",
-        price: 85,
-        file: "diamante-maxi",
-        photos: 3
-    },
-    {
-        id: 17,
-        name: "Kody Satin Lace Asymmetrical Maxi",
-        colour: "Green",
-        size: "6",
-        price: 63,
-        file: "green-asymmetric-maxi",
-        photos: 3
-    },
-    {
-        id: 18,
-        name: "Strapless Bodice Maxi",
-        colour: "Red",
-        size: "6",
-        price: 70,
-        file: "red-strapless-maxi",
-        photos: 3
-    },
-    {
-        id: 19,
-        name: "Camilla Waistband Sisi Society Maxi",
-        brand: "Camilla",
-        colour: "Multicolour",
-        size: "XXS",
-        price: 250,
-        file: "camilla-maxi",
-        photos: 5
-    },
-    {
-        id: 20,
-        name: "Rosii Maxi",
-        colour: "Cream",
-        size: "XL",
-        price: 50,
-        file: "rosi-maxi",
-        photos: 3
-    }
-].map(dress => ({
-    ...dress,
-    image: `${IMAGE_PATH}${dress.file}.jpg`,
-    images: Array.from(
-        { length: dress.photos },
-        (_, i) =>
-            `${IMAGE_PATH}${dress.file}${i === 0 ? "" : `-${i + 1}`}.jpg`
-    )
-}));
+    const IMAGE_PATH = "assets/images/";
+    const CLEANING_DAYS = 1;
 
-// ==================================================
-// HELPERS
-// ==================================================
+    // ==============================================
+    // DRESS COLLECTION
+    // ==============================================
 
-function formatPrice(price) {
-    return new Intl.NumberFormat("en-AU", {
-        style: "currency",
-        currency: "AUD",
-        maximumFractionDigits: 0
-    }).format(price);
-}
+    const dresses = [
+        [1, "Agnetha Maxi", "Leopard", "XS", 70, "agnetha-maxi", 3],
+        [2, "Ella Maxi", "Olive Green", "XS", 110, "lia-maxi", 4],
+        [3, "Gia Maxi", "Cherry Lacquer", "S", 80, "gia-maxi", 3],
+        [4, "Veneda Maxi", "Cherry Lacquer", "XS", 65, "burgundy-halter-maxi", 3],
+        [5, "Junipia Maxi", "Chocolate", "S", 60, "junipia-maxi", 3],
+        [6, "Tamara Maxi", "Burgundy", "S", 115, "red-patterned-corset-maxi", 3],
+        [7, "The Cinched Lace Corset Maxi", "Yellow", "6", 50, "yellow-corset-maxi", 3],
+        [8, "Sandra Corset Maxi", "Leopard", "6", 50, "leopard-corset-maxi", 3],
+        [9, "Sandra Corset Plunge Mini", "Brown", "8", 40, "sandra-plunge-mini", 3],
+        [10, "Sandra Corset Mini", "Brown", "10", 40, "sandra-mini", 3],
+        [11, "Delilah Maxi", "Blush", "M", 50, "delilah-maxi", 4],
+        [12, "Jovanna Mini", "Plum Brown", "S", 40, "asymmetric-mini", 3],
+        [13, "Oxa Eliana Corset", "White", "XS–S", 450, "eliana-corset", 3],
+        [14, "Oxa Elle Corset", "Blue", "XS–S", 320, "ele-corset", 3],
+        [15, "Sana The Label Rosalie", "Burgundy", "S–M", 95, "rosalie", 3],
+        [16, "Off Shoulder Diamanté Maxi", "Grey", "XXS–XS", 85, "diamante-maxi", 3],
+        [17, "Kody Satin Lace Asymmetrical Maxi", "Green", "6", 63, "green-asymmetric-maxi", 3],
+        [18, "Strapless Bodice Maxi", "Red", "6", 70, "red-strapless-maxi", 3],
+        [19, "Camilla Waistband Sisi Society Maxi", "Multicolour", "XXS", 250, "camilla-maxi", 5],
+        [20, "Rosii Maxi", "Cream", "XL", 50, "rosi-maxi", 3]
+    ].map(([id, name, colour, size, price, file, photos]) => ({
+        id,
+        name,
+        colour,
+        size,
+        price,
+        file,
+        images: Array.from(
+            { length: photos },
+            (_, i) =>
+                `${IMAGE_PATH}${file}${i === 0 ? "" : "-" + (i + 1)}.jpg`
+        )
+    }));
 
-function localDate() {
-    const date = new Date();
+    // ==============================================
+    // HELPERS
+    // ==============================================
 
-    return [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0")
-    ].join("-");
-}
-
-// ==================================================
-// INITIALISE WEBSITE
-// ==================================================
-
-function initialiseWebsite() {
-
-    const productGrid = document.getElementById("product-grid")
-        || document.querySelector(".product-grid");
-
-    if (!productGrid) {
-        console.error("Product grid could not be found.");
-        return;
+    function formatPrice(price) {
+        return new Intl.NumberFormat("en-AU", {
+            style: "currency",
+            currency: "AUD",
+            maximumFractionDigits: 0
+        }).format(price);
     }
 
-    // ==================================================
-    // ADD INTERACTIVE STYLING
-    // ==================================================
+    function today() {
+        const parts = new Intl.DateTimeFormat("en-AU", {
+            timeZone: "Australia/Melbourne",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        }).formatToParts(new Date());
 
-    const styles = document.createElement("style");
+        const values = Object.fromEntries(
+            parts.map(part => [part.type, part.value])
+        );
 
-    styles.textContent = `
+        return `${values.year}-${values.month}-${values.day}`;
+    }
 
-        .collection-toolbar {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
+    function dateString(date) {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
+    function addDays(value, days) {
+        const date = new Date(value + "T12:00:00");
+        date.setDate(date.getDate() + days);
+        return dateString(date);
+    }
+
+    function prettyDate(value) {
+        if (!value) return "Select date";
+
+        return new Date(value + "T12:00:00")
+            .toLocaleDateString("en-AU", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+    }
+
+    async function loadAvailability(id) {
+        const rows = await getDressAvailability(id);
+
+        if (!Array.isArray(rows)) {
+            throw new Error("Invalid availability response");
         }
 
-        .collection-toolbar input,
-        .collection-toolbar select {
-            width: 100%;
-            min-width: 0;
-            padding: 14px;
-            background: transparent;
-            border: 1px solid #D4C9B9;
-            border-radius: 0;
-            color: #211D1B;
-            font-family: inherit;
-            font-size: 13px;
-            outline: none;
-        }
+        return rows.map(row => ({
+            start: row.unavailable_from,
+            end: row.unavailable_until
+        }));
+    }
 
-        .collection-toolbar input:focus,
-        .collection-toolbar select:focus {
-            border-color: #521C2B;
-        }
+    // ==============================================
+    // STYLING
+    // ==============================================
 
-        .collection-results {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            color: #82786E;
-            font-size: 12px;
-        }
+    function installStyles() {
+        const style = document.createElement("style");
 
-        .reset-filters {
-            background: transparent;
-            border: none;
-            color: #521C2B;
-            text-decoration: underline;
-            font-size: 12px;
-        }
-
-        .product-image {
-            cursor: pointer;
-        }
-
-        .product-image-button {
-            display: block;
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            border: none;
-            background: transparent;
-        }
-
-        .product-info h3 {
-            min-height: 2.2em;
-        }
-
-        .product-price {
-            margin-top: 8px;
-        }
-
-        .empty-collection {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 65px 20px;
-            color: #82786E;
-        }
-
-        .empty-collection h3 {
-            font-size: 36px;
-            color: #211D1B;
-            margin-bottom: 12px;
-        }
-
-        .dress-dialog {
-            border: none;
-            padding: 0;
-            margin: auto;
-            width: min(1000px, 94vw);
-            max-height: 92dvh;
-            background: #F5F1E9;
-            color: #211D1B;
-            overflow-y: auto;
-        }
-
-        .dress-dialog::backdrop {
-            background: rgba(25, 20, 20, 0.65);
-            backdrop-filter: blur(4px);
-        }
-
-        .dress-modal {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            z-index: 10;
-            width: 38px;
-            height: 38px;
-            background: #FCFAF6;
-            border: 1px solid #DED6CA;
-            font-size: 25px;
-            color: #211D1B;
-        }
-
-        .gallery {
-            background: #E9E0D4;
-            min-width: 0;
-        }
-
-        .gallery-main {
-            position: relative;
-            aspect-ratio: 3 / 4;
-            overflow: hidden;
-            touch-action: pan-y;
-        }
-
-        .gallery-main img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .gallery-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 36px;
-            height: 36px;
-            background: rgba(252,250,246,.94);
-            border: none;
-            color: #211D1B;
-            font-size: 24px;
-        }
-
-        .gallery-prev {
-            left: 12px;
-        }
-
-        .gallery-next {
-            right: 12px;
-        }
-
-        .gallery-counter {
-            position: absolute;
-            bottom: 12px;
-            right: 12px;
-            background: rgba(252,250,246,.9);
-            padding: 7px 12px;
-            font-size: 11px;
-        }
-
-        .gallery-thumbnails {
-            display: flex;
-            gap: 8px;
-            padding: 12px;
-            overflow-x: auto;
-        }
-
-        .gallery-thumbnail {
-            flex: 0 0 65px;
-            height: 85px;
-            padding: 0;
-            border: 1px solid transparent;
-            background: #D4C9B9;
-            opacity: .65;
-            transition: opacity .2s;
-        }
-
-        .gallery-thumbnail.active {
-            border: 1px solid #521C2B;
-            opacity: 1;
-        }
-
-        .gallery-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .dress-modal-info {
-            padding: 60px 35px 35px;
-        }
-
-        .dress-modal-info h2 {
-            font-size: clamp(32px, 4vw, 48px);
-            line-height: 1.05;
-            margin: 15px 0;
-        }
-
-        .modal-price {
-            font-size: 25px;
-            color: #521C2B;
-            margin: 18px 0;
-        }
-
-        .modal-price span {
-            font-size: 12px;
-            color: #82786E;
-        }
-
-        .dress-details {
-            border-top: 1px solid #DED6CA;
-            border-bottom: 1px solid #DED6CA;
-            margin: 25px 0;
-            padding: 18px 0;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            padding: 8px 0;
-        }
-
-        .detail-row span:first-child {
-            color: #82786E;
-        }
-
-        .date-label {
-            display: block;
-            font-size: 10px;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .event-date {
-            width: 100%;
-            padding: 14px;
-            background: transparent;
-            border: 1px solid #A99A88;
-            font: inherit;
-            color: #211D1B;
-        }
-
-        .booking-button {
-            width: 100%;
-            margin-top: 15px;
-        }
-
-        .booking-note {
-            color: #82786E;
-            font-size: 12px;
-            line-height: 1.7;
-            margin-top: 15px;
-        }
-
-        .enquiry-message {
-            width: 100%;
-            padding: 12px;
-            margin-top: 12px;
-            background: #FCFAF6;
-            border: 1px solid #DED6CA;
-            font: inherit;
-            font-size: 12px;
-            resize: vertical;
-        }
-
-        .instagram-enquiry {
-            display: block;
-            margin-top: 12px;
-            color: #521C2B;
-            text-decoration: underline;
-        }
-
-        .image-unavailable {
-            display: grid;
-            place-items: center;
-            height: 100%;
-            min-height: 150px;
-            color: #82786E;
-            font-size: 12px;
-        }
-
-        @media(max-width: 768px) {
-
+        style.textContent = `
             .collection-toolbar {
-                grid-template-columns: 1fr 1fr;
-                gap: 8px;
-            }
-
-            .collection-toolbar input {
-                grid-column: 1 / -1;
-            }
-
-            .collection-toolbar select:last-child {
-                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 12px;
+                margin: 30px 0 20px;
             }
 
             .collection-toolbar input,
             .collection-toolbar select {
-                padding: 12px;
+                width: 100%;
+                min-width: 0;
+                padding: 14px;
+                background: transparent;
+                border: 1px solid #d4c9b9;
+                color: #211d1b;
+                font: inherit;
                 font-size: 13px;
+                border-radius: 0;
             }
 
-            .dress-modal {
-                grid-template-columns: 1fr;
+            .collection-results {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 24px;
+                font-size: 12px;
+                color: #82786e;
             }
 
-            .dress-modal-info {
-                padding: 25px;
+            .reset-filters {
+                border: none;
+                background: transparent;
+                text-decoration: underline;
+                color: #521c2b;
+                cursor: pointer;
             }
 
-            .gallery-main {
-                aspect-ratio: 4 / 5;
+            .product-image-button {
+                display: block;
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                border: none;
+                background: transparent;
+                cursor: pointer;
             }
 
-            .gallery-thumbnail {
-                flex-basis: 55px;
-                height: 70px;
-            }
-
-            .dress-dialog {
-                width: 95vw;
-                max-height: 94dvh;
+            .product-image-button img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
             }
 
             .product-info h3 {
-                min-height: 0;
+                min-height: 2.2em;
             }
-        }
-    `;
 
-    document.head.appendChild(styles);
+            .product-button {
+                display: block;
+                width: 100%;
+                padding: 14px;
+                margin-top: 16px;
+                border: 1px solid #75695c;
+                background: transparent;
+                color: #51483e;
+                font: inherit;
+                font-size: 11px;
+                letter-spacing: 2px;
+                cursor: pointer;
+                transition: .2s;
+            }
 
-    // ==================================================
-    // SEARCH AND FILTERS
-    // ==================================================
+            .product-button:hover {
+                background: #51483e;
+                color: white;
+            }
 
-    const toolbar = document.createElement("div");
-    toolbar.className = "collection-toolbar";
+            .empty-collection {
+                grid-column: 1 / -1;
+                padding: 60px 20px;
+                text-align: center;
+            }
 
-    const sizes = [
-        "XXS", "XS", "S", "M", "XL", "6", "8", "10"
-    ];
+            .dress-dialog {
+                width: min(1050px, 94vw);
+                max-height: 92dvh;
+                padding: 0;
+                margin: auto;
+                border: none;
+                background: #f5f1e9;
+                color: #211d1b;
+                overflow-y: auto;
+            }
 
-    const colours = [...new Set(
-        dresses.map(dress => dress.colour)
-    )].sort();
+            .dress-dialog::backdrop {
+                background: rgba(25,20,20,.7);
+                backdrop-filter: blur(5px);
+            }
 
-    toolbar.innerHTML = `
-        <input
-            type="search"
-            id="dress-search"
-            placeholder="Find your perfect dress..."
-            aria-label="Search dresses"
-        >
+            .dress-modal {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                position: relative;
+            }
 
-        <select id="size-filter" aria-label="Filter by size">
-            <option value="">All sizes</option>
-            ${sizes.map(size =>
-                `<option value="${size}">${size}</option>`
-            ).join("")}
-        </select>
+            .modal-close {
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                width: 38px;
+                height: 38px;
+                z-index: 20;
+                border: 1px solid #d4c9b9;
+                background: #fcfaf6;
+                font-size: 25px;
+                cursor: pointer;
+            }
 
-        <select id="colour-filter" aria-label="Filter by colour">
-            <option value="">All colours</option>
-            ${colours.map(colour =>
-                `<option value="${colour}">${colour}</option>`
-            ).join("")}
-        </select>
+            .gallery {
+                min-width: 0;
+                background: #e9e0d4;
+            }
 
-        <select id="sort-filter" aria-label="Sort dresses">
-            <option value="featured">Featured</option>
-            <option value="low">Price: Low to high</option>
-            <option value="high">Price: High to low</option>
-            <option value="az">Name: A–Z</option>
-        </select>
-    `;
+            .gallery-main {
+                position: relative;
+                aspect-ratio: 3 / 4;
+                overflow: hidden;
+                touch-action: pan-y;
+            }
 
-    const results = document.createElement("div");
-    results.className = "collection-results";
+            .gallery-main img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
 
-    results.innerHTML = `
-        <span id="dress-count" aria-live="polite">
-            20 pieces
-        </span>
-        <button class="reset-filters">
-            Clear filters
-        </button>
-    `;
+            .gallery-arrow {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 36px;
+                height: 36px;
+                background: #fcfaf6;
+                border: none;
+                font-size: 25px;
+                cursor: pointer;
+            }
 
-    productGrid.before(toolbar, results);
+            .gallery-prev {
+                left: 12px;
+            }
 
-    const search = toolbar.querySelector("#dress-search");
-    const sizeFilter = toolbar.querySelector("#size-filter");
-    const colourFilter = toolbar.querySelector("#colour-filter");
-    const sortFilter = toolbar.querySelector("#sort-filter");
+            .gallery-next {
+                right: 12px;
+            }
 
-    // ==================================================
-    // RENDER PRODUCTS
-    // ==================================================
+            .gallery-counter {
+                position: absolute;
+                bottom: 12px;
+                right: 12px;
+                background: #fcfaf6;
+                padding: 7px 12px;
+                font-size: 11px;
+            }
 
-    function renderProducts(collection) {
+            .gallery-thumbnails {
+                display: flex;
+                gap: 8px;
+                padding: 12px;
+                overflow-x: auto;
+            }
 
-        results.querySelector("#dress-count").textContent =
-            `${collection.length} ${collection.length === 1 ? "piece" : "pieces"}`;
+            .gallery-thumbnail {
+                flex: 0 0 65px;
+                height: 85px;
+                padding: 0;
+                border: 1px solid transparent;
+                opacity: .6;
+                cursor: pointer;
+                background: transparent;
+            }
 
-        if (!collection.length) {
-            productGrid.innerHTML = `
-                <div class="empty-collection">
-                    <h3>No dresses found.</h3>
-                    <p>Try another size, colour or search.</p>
-                </div>
-            `;
+            .gallery-thumbnail.active {
+                opacity: 1;
+                border-color: #521c2b;
+            }
+
+            .gallery-thumbnail img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .dress-modal-info {
+                min-width: 0;
+                padding: 55px 32px 32px;
+            }
+
+            .dress-modal-info h2 {
+                font-family: "Cormorant Garamond", serif;
+                font-size: clamp(30px, 4vw, 46px);
+                line-height: 1.1;
+                margin: 12px 0;
+                font-weight: 400;
+            }
+
+            .modal-price {
+                font-size: 23px;
+                margin: 15px 0;
+            }
+
+            .detail-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                padding: 12px 0;
+                border-bottom: 1px solid #ded6ca;
+                font-size: 13px;
+            }
+
+            .live-calendar {
+                padding: 18px;
+                margin: 24px 0;
+                border: 1px solid #d4c9b9;
+                background: #fcfaf6;
+            }
+
+            .calendar-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 18px;
+            }
+
+            .calendar-heading h3 {
+                margin: 0;
+                font-family: "Cormorant Garamond", serif;
+                font-size: 25px;
+                font-weight: 500;
+            }
+
+            .calendar-arrow {
+                width: 32px;
+                height: 32px;
+                background: transparent;
+                border: 1px solid #d4c9b9;
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .calendar-grid {
+                display: grid;
+                grid-template-columns: repeat(7, 1fr);
+                gap: 4px;
+            }
+
+            .calendar-weekday {
+                text-align: center;
+                font-size: 11px;
+                padding: 8px 0;
+                color: #82786e;
+            }
+
+            .calendar-day {
+                min-width: 0;
+                aspect-ratio: 1;
+                border: 1px solid #e2d9cd;
+                background: transparent;
+                color: #51483e;
+                font: inherit;
+                font-size: 12px;
+                cursor: pointer;
+                transition: .2s;
+            }
+
+            .calendar-day:not(:disabled):hover {
+                background: #ded4c6;
+            }
+
+            .calendar-day.selected {
+                background: #521c2b;
+                border-color: #521c2b;
+                color: white;
+            }
+
+            .calendar-day.in-range {
+                background: #e8d5d9;
+            }
+
+            .calendar-day.booked {
+                background: #521c2b;
+                color: white;
+                text-decoration: line-through;
+                cursor: not-allowed;
+            }
+
+            .calendar-day.past {
+                opacity: .25;
+                cursor: not-allowed;
+            }
+
+            .calendar-day:disabled {
+                cursor: not-allowed;
+            }
+
+            .calendar-legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                margin-top: 16px;
+                font-size: 10px;
+            }
+
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .legend-colour {
+                width: 10px;
+                height: 10px;
+                border: 1px solid #d4c9b9;
+            }
+
+            .booking-fields {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .date-label {
+                display: block;
+                font-size: 10px;
+                letter-spacing: 1px;
+                margin-bottom: 8px;
+            }
+
+            .event-date {
+                width: 100%;
+                min-width: 0;
+                padding: 12px;
+                border: 1px solid #d4c9b9;
+                background: transparent;
+                color: #51483e;
+                font: inherit;
+                font-size: 12px;
+                box-sizing: border-box;
+            }
+
+            .booking-button {
+                width: 100%;
+                margin-top: 20px;
+                cursor: pointer;
+            }
+
+            .booking-button:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+            .booking-note {
+                color: #82786e;
+                font-size: 12px;
+                line-height: 1.7;
+                margin-top: 12px;
+            }
+
+            .booking-status {
+                padding: 12px;
+                margin-top: 15px;
+                font-size: 12px;
+                background: #eee5d9;
+                line-height: 1.6;
+            }
+
+            .booking-status.error {
+                color: #8a253a;
+                background: #f2dfe3;
+            }
+
+            .booking-status.success {
+                color: #365c39;
+                background: #e3ede1;
+            }
+
+            .enquiry-message {
+                width: 100%;
+                min-height: 140px;
+                padding: 12px;
+                margin-top: 15px;
+                border: 1px solid #d4c9b9;
+                background: #fcfaf6;
+                font: inherit;
+                font-size: 12px;
+                box-sizing: border-box;
+            }
+
+            @media(max-width: 750px) {
+                .collection-toolbar {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .collection-toolbar input {
+                    grid-column: 1 / -1;
+                }
+
+                .dress-modal {
+                    grid-template-columns: 1fr;
+                }
+
+                .dress-modal-info {
+                    padding: 28px 20px;
+                }
+
+                .dress-dialog {
+                    width: 95vw;
+                }
+
+                .gallery-main {
+                    max-height: 55vh;
+                }
+
+                .live-calendar {
+                    padding: 12px;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    // ==============================================
+    // INITIALISE WEBSITE
+    // ==============================================
+
+    function initialiseWebsite() {
+        const grid = document.getElementById("product-grid");
+
+        if (!grid) {
+            console.error("Product grid not found");
             return;
         }
 
-        productGrid.innerHTML = collection.map(dress => `
-            <article class="product-card">
+        installStyles();
 
-                <div class="product-image">
-                    <button
-                        class="product-image-button"
-                        data-dress="${dress.id}"
-                        aria-label="View ${dress.name}"
-                    >
-                        <img
-                            src="${dress.image}"
-                            alt="${dress.name} — ${dress.colour}"
-                            loading="lazy"
-                        >
-                    </button>
-                </div>
+        // ==========================================
+        // SEARCH AND FILTERS
+        // ==========================================
 
-                <div class="product-info">
+        const toolbar = document.createElement("div");
 
-                    <p class="product-brand">
-                        ${dress.brand || "The Attire Edit"}
-                    </p>
+        toolbar.className = "collection-toolbar";
 
-                    <h3>${dress.name}</h3>
+        const sizes = [...new Set(dresses.map(d => d.size))];
+        const colours = [...new Set(dresses.map(d => d.colour))]
+            .sort();
 
-                    <p class="product-size">
-                        ${dress.colour} · Size ${dress.size}
-                    </p>
+        toolbar.innerHTML = `
+            <input
+                type="search"
+                id="dress-search"
+                placeholder="Search the collection..."
+                aria-label="Search dresses"
+            >
 
-                    <p class="product-price">
-                        ${formatPrice(dress.price)} AUD / Hire
-                    </p>
+            <select id="size-filter" aria-label="Filter by size">
+                <option value="">All sizes</option>
+                ${sizes.map(size =>
+                    `<option value="${size}">${size}</option>`
+                ).join("")}
+            </select>
 
-                    <button
-                        class="product-button"
-                        data-dress="${dress.id}"
-                    >
-                        VIEW DRESS
-                    </button>
+            <select id="colour-filter" aria-label="Filter by colour">
+                <option value="">All colours</option>
+                ${colours.map(colour =>
+                    `<option value="${colour}">${colour}</option>`
+                ).join("")}
+            </select>
 
-                </div>
+            <select id="sort-filter" aria-label="Sort dresses">
+                <option value="default">Featured</option>
+                <option value="low">Price: Low to high</option>
+                <option value="high">Price: High to low</option>
+                <option value="name">Name: A–Z</option>
+            </select>
+        `;
 
-            </article>
-        `).join("");
+        grid.before(toolbar);
 
-        productGrid.querySelectorAll("img").forEach(img => {
-            img.addEventListener("error", () => {
-                const placeholder = document.createElement("span");
-                placeholder.className = "image-unavailable";
-                placeholder.textContent = "Photo unavailable";
-                img.replaceWith(placeholder);
-            }, { once: true });
-        });
-    }
+        const results = document.createElement("div");
 
-    function applyFilters() {
+        results.className = "collection-results";
 
-        const query = search.value.trim().toLowerCase();
+        results.innerHTML = `
+            <span id="result-count"></span>
+            <button type="button" class="reset-filters">
+                Clear filters
+            </button>
+        `;
 
-        let filtered = dresses.filter(dress => {
+        grid.before(results);
 
-            const searchable = [
-                dress.name,
-                dress.colour,
-                dress.size,
-                dress.brand || ""
-            ].join(" ").toLowerCase();
+        const search = toolbar.querySelector("#dress-search");
+        const sizeFilter = toolbar.querySelector("#size-filter");
+        const colourFilter = toolbar.querySelector("#colour-filter");
+        const sortFilter = toolbar.querySelector("#sort-filter");
 
-            const matchesSearch = searchable.includes(query);
+        // ==========================================
+        // DISPLAY DRESSES
+        // ==========================================
 
-            const matchesSize =
-                !sizeFilter.value ||
-                dress.size.split(/[–-]/).includes(sizeFilter.value);
+        function renderDresses() {
+            const query = search.value.toLowerCase().trim();
 
-            const matchesColour =
-                !colourFilter.value ||
-                dress.colour === colourFilter.value;
+            let filtered = dresses.filter(dress => {
+                const matchesSearch =
+                    `${dress.name} ${dress.colour} ${dress.size}`
+                        .toLowerCase()
+                        .includes(query);
 
-            return matchesSearch && matchesSize && matchesColour;
-        });
+                const matchesSize =
+                    !sizeFilter.value ||
+                    dress.size === sizeFilter.value;
 
-        switch (sortFilter.value) {
-            case "low":
+                const matchesColour =
+                    !colourFilter.value ||
+                    dress.colour === colourFilter.value;
+
+                return matchesSearch &&
+                    matchesSize &&
+                    matchesColour;
+            });
+
+            if (sortFilter.value === "low") {
                 filtered.sort((a, b) => a.price - b.price);
-                break;
-            case "high":
+            }
+
+            if (sortFilter.value === "high") {
                 filtered.sort((a, b) => b.price - a.price);
-                break;
-            case "az":
+            }
+
+            if (sortFilter.value === "name") {
                 filtered.sort((a, b) =>
                     a.name.localeCompare(b.name)
                 );
-                break;
+            }
+
+            results.querySelector("#result-count").textContent =
+                `${filtered.length} pieces`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="empty-collection">
+                        <h3>No pieces found</h3>
+                        <p>Try changing your filters.</p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            grid.innerHTML = filtered.map(dress => `
+                <article class="product-card">
+
+                    <div class="product-image">
+                        <button
+                            type="button"
+                            class="product-image-button"
+                            data-dress="${dress.id}"
+                            aria-label="View ${dress.name}"
+                        >
+                            <img
+                                src="${dress.images[0]}"
+                                alt="${dress.name}"
+                                loading="lazy"
+                            >
+                        </button>
+                    </div>
+
+                    <div class="product-info">
+
+                        <p class="product-brand">
+                            THE ATTIRE EDIT
+                        </p>
+
+                        <h3>${dress.name}</h3>
+
+                        <p class="product-size">
+                            ${dress.colour} · Size ${dress.size}
+                        </p>
+
+                        <p class="product-price">
+                            ${formatPrice(dress.price)} AUD / Hire
+                        </p>
+
+                        <button
+                            type="button"
+                            class="product-button"
+                            data-dress="${dress.id}"
+                        >
+                            VIEW DRESS
+                        </button>
+
+                    </div>
+
+                </article>
+            `).join("");
         }
 
-        renderProducts(filtered);
-    }
+        search.addEventListener("input", renderDresses);
+        sizeFilter.addEventListener("change", renderDresses);
+        colourFilter.addEventListener("change", renderDresses);
+        sortFilter.addEventListener("change", renderDresses);
 
-    search.addEventListener("input", applyFilters);
-    sizeFilter.addEventListener("change", applyFilters);
-    colourFilter.addEventListener("change", applyFilters);
-    sortFilter.addEventListener("change", applyFilters);
+        results.querySelector(".reset-filters")
+            .addEventListener("click", () => {
+                search.value = "";
+                sizeFilter.value = "";
+                colourFilter.value = "";
+                sortFilter.value = "default";
 
-    results.querySelector(".reset-filters")
-        .addEventListener("click", () => {
-            search.value = "";
-            sizeFilter.value = "";
-            colourFilter.value = "";
-            sortFilter.value = "featured";
-            applyFilters();
+                renderDresses();
+            });
+
+        grid.addEventListener("click", event => {
+            const button = event.target.closest("[data-dress]");
+
+            if (!button) return;
+
+            const dress = dresses.find(
+                item => item.id === Number(button.dataset.dress)
+            );
+
+            if (dress) openDress(dress);
         });
 
-    // ==================================================
-    // DRESS PREVIEW WINDOW
-    // ==================================================
+        // ==========================================
+        // DRESS MODAL
+        // ==========================================
 
-    const dialog = document.createElement("dialog");
+        const dialog = document.createElement("dialog");
 
-    dialog.className = "dress-dialog";
-    dialog.setAttribute("aria-labelledby", "dress-title");
+        dialog.className = "dress-dialog";
 
-    document.body.appendChild(dialog);
+        document.body.appendChild(dialog);
 
-    let activeDress = null;
-    let activeImages = [];
-    let activeImage = 0;
-    let lastTrigger = null;
-    let previousOverflow = "";
+        let activeSession = 0;
 
-    function updateGallery() {
+        dialog.addEventListener("close", () => {
+            activeSession++;
+            document.body.style.overflow = "";
+        });
 
-        if (!activeDress || !activeImages.length) return;
+        dialog.addEventListener("click", event => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
 
-        const mainImage = dialog.querySelector("#gallery-image");
+        function openDress(dress) {
+            const session = ++activeSession;
 
-        mainImage.src = activeImages[activeImage];
+            let imageIndex = 0;
+            let blockedRanges = [];
+            let availabilityReady = false;
+            let submitting = false;
 
-        mainImage.alt =
-            `${activeDress.name} — Photo ${activeImage + 1}`;
+            let startDate = "";
+            let endDate = "";
 
-        dialog.querySelector(".gallery-counter").textContent =
-            `${activeImage + 1} / ${activeImages.length}`;
+            const current = new Date(today() + "T12:00:00");
 
-        dialog.querySelectorAll(".gallery-thumbnail")
-            .forEach(button => {
-                const selected =
-                    Number(button.dataset.photo) === activeImage;
+            let calendarMonth = new Date(
+                current.getFullYear(),
+                current.getMonth(),
+                1
+            );
 
-                button.classList.toggle("active", selected);
-                button.setAttribute("aria-pressed", String(selected));
-            });
-    }
+            dialog.innerHTML = `
+                <div class="dress-modal">
 
-    function moveGallery(direction) {
+                    <button
+                        type="button"
+                        class="modal-close"
+                        aria-label="Close dress"
+                    >×</button>
 
-        if (activeImages.length < 2) return;
+                    <div class="gallery">
 
-        activeImage = (
-            activeImage + direction + activeImages.length
-        ) % activeImages.length;
+                        <div class="gallery-main">
 
-        updateGallery();
-    }
+                            <img
+                                id="main-dress-image"
+                                src="${dress.images[0]}"
+                                alt="${dress.name}"
+                            >
 
-    function openDress(id) {
+                            <button
+                                type="button"
+                                class="gallery-arrow gallery-prev"
+                                aria-label="Previous photo"
+                            >‹</button>
 
-        activeDress = dresses.find(dress => dress.id === id);
+                            <button
+                                type="button"
+                                class="gallery-arrow gallery-next"
+                                aria-label="Next photo"
+                            >›</button>
 
-        if (!activeDress) return;
+                            <span class="gallery-counter"></span>
 
-        activeImages = [...activeDress.images];
-        activeImage = 0;
-
-        const dress = activeDress;
-
-        dialog.innerHTML = `
-            <div class="dress-modal">
-
-                <button
-                    class="modal-close"
-                    aria-label="Close dress preview"
-                >
-                    &times;
-                </button>
-
-                <div class="gallery">
-
-                    <div class="gallery-main">
-
-                        <img
-                            id="gallery-image"
-                            src="${dress.image}"
-                            alt="${dress.name}"
-                        >
-
-                        <button
-                            class="gallery-arrow gallery-prev"
-                            aria-label="Previous photograph"
-                        >
-                            &#8249;
-                        </button>
-
-                        <button
-                            class="gallery-arrow gallery-next"
-                            aria-label="Next photograph"
-                        >
-                            &#8250;
-                        </button>
-
-                        <span class="gallery-counter"></span>
-
-                    </div>
-
-                    <div class="gallery-thumbnails"></div>
-
-                </div>
-
-                <div class="dress-modal-info">
-
-                    <p class="eyebrow">
-                        ${dress.brand || "The Attire Edit"}
-                    </p>
-
-                    <h2 id="dress-title">
-                        ${dress.name}
-                    </h2>
-
-                    <p class="modal-price">
-                        ${formatPrice(dress.price)}
-                        <span>AUD / Hire</span>
-                    </p>
-
-                    <div class="dress-details">
-
-                        <div class="detail-row">
-                            <span>Colour</span>
-                            <span>${dress.colour}</span>
                         </div>
 
-                        <div class="detail-row">
-                            <span>Size</span>
-                            <span>${dress.size}</span>
-                        </div>
+                        <div class="gallery-thumbnails">
 
-                        <div class="detail-row">
-                            <span>Availability</span>
-                            <span>Enquire to confirm</span>
+                            ${dress.images.map((image, i) => `
+                                <button
+                                    type="button"
+                                    class="gallery-thumbnail ${i === 0 ? "active" : ""}"
+                                    data-image="${i}"
+                                    aria-label="View photo ${i + 1}"
+                                >
+                                    <img src="${image}" alt="${dress.name} photo ${i + 1}">
+                                </button>
+                            `).join("")}
+
                         </div>
 
                     </div>
 
-                    <form id="booking-form">
+                    <div class="dress-modal-info">
 
-                        <label
-                            class="date-label"
-                            for="event-date"
-                        >
-                            YOUR EVENT DATE
-                        </label>
+                        <p class="eyebrow">THE ATTIRE EDIT</p>
 
-                        <input
-                            type="date"
-                            id="event-date"
-                            class="event-date"
-                            min="${localDate()}"
-                            required
+                        <h2>${dress.name}</h2>
+
+                        <p class="modal-price">
+                            ${formatPrice(dress.price)} AUD / Hire
+                        </p>
+
+                        <div class="dress-details">
+
+                            <div class="detail-row">
+                                <span>Colour</span>
+                                <span>${dress.colour}</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Size</span>
+                                <span>${dress.size}</span>
+                            </div>
+
+                            <div class="detail-row">
+                                <span>Availability</span>
+                                <span id="live-availability">
+                                    Checking...
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="live-calendar">
+
+                            <div class="calendar-heading">
+
+                                <button
+                                    type="button"
+                                    class="calendar-arrow"
+                                    id="previous-month"
+                                    aria-label="Previous month"
+                                >‹</button>
+
+                                <h3 id="calendar-title"></h3>
+
+                                <button
+                                    type="button"
+                                    class="calendar-arrow"
+                                    id="next-month"
+                                    aria-label="Next month"
+                                >›</button>
+
+                            </div>
+
+                            <div
+                                class="calendar-grid"
+                                id="calendar-grid"
+                            ></div>
+
+                            <div class="calendar-legend">
+
+                                <span class="legend-item">
+                                    <span class="legend-colour"></span>
+                                    Available
+                                </span>
+
+                                <span class="legend-item">
+                                    <span
+                                        class="legend-colour"
+                                        style="background:#521c2b"
+                                    ></span>
+                                    Unavailable
+                                </span>
+
+                                <span class="legend-item">
+                                    <span
+                                        class="legend-colour"
+                                        style="background:#e8d5d9"
+                                    ></span>
+                                    Selected period
+                                </span>
+
+                            </div>
+
+                            <p class="booking-note">
+                                Select your collection date,
+                                then your return date.
+                            </p>
+
+                        </div>
+
+                        <div class="booking-fields">
+
+                            <div>
+                                <label
+                                    class="date-label"
+                                    for="event-date"
+                                >
+                                    COLLECTION DATE
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="event-date"
+                                    class="event-date"
+                                    min="${today()}"
+                                    disabled
+                                >
+                            </div>
+
+                            <div>
+                                <label
+                                    class="date-label"
+                                    for="return-date"
+                                >
+                                    RETURN DATE
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="return-date"
+                                    class="event-date"
+                                    min="${today()}"
+                                    disabled
+                                >
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="booking-status"
+                            class="booking-status"
+                            role="status"
                         >
+                            Loading live availability...
+                        </div>
 
                         <button
+                            type="button"
                             class="primary-button booking-button"
-                            type="submit"
+                            id="booking-button"
+                            disabled
                         >
-                            ENQUIRE TO HIRE
+                            REQUEST TO BOOK
                         </button>
 
-                    </form>
+                        <p class="booking-note">
+                            Your booking is subject to confirmation.
+                            One cleaning day is included after return.
+                            Sending an enquiry does not reserve the dress.
+                        </p>
 
-                    <p class="booking-note">
-                        Please enquire through Instagram to confirm
-                        availability and hire arrangements before booking.
-                    </p>
+                        <div id="enquiry-container"></div>
 
-                    <div
-                        id="enquiry-status"
-                        class="booking-note"
-                        aria-live="polite"
-                    ></div>
+                    </div>
 
                 </div>
+            `;
 
-            </div>
-        `;
+            if (!dialog.open) dialog.showModal();
 
-        function renderThumbnails() {
+            dialog.scrollTop = 0;
 
-            const thumbnails =
-                dialog.querySelector(".gallery-thumbnails");
+            document.body.style.overflow = "hidden";
 
-            thumbnails.innerHTML = activeImages.map((image, i) => `
-                <button
-                    class="gallery-thumbnail"
-                    data-photo="${i}"
-                    aria-label="View photo ${i + 1}"
-                >
-                    <img src="${image}" alt="">
-                </button>
-            `).join("");
+            const calendarGrid =
+                dialog.querySelector("#calendar-grid");
 
-            thumbnails.querySelectorAll("button").forEach(button => {
+            const calendarTitle =
+                dialog.querySelector("#calendar-title");
 
-                button.addEventListener("click", () => {
-                    activeImage = Number(button.dataset.photo);
-                    updateGallery();
+            const startInput =
+                dialog.querySelector("#event-date");
+
+            const endInput =
+                dialog.querySelector("#return-date");
+
+            const bookingButton =
+                dialog.querySelector("#booking-button");
+
+            const bookingStatus =
+                dialog.querySelector("#booking-status");
+
+            const liveStatus =
+                dialog.querySelector("#live-availability");
+
+            const enquiryContainer =
+                dialog.querySelector("#enquiry-container");
+
+            // ======================================
+            // PHOTO GALLERY
+            // ======================================
+
+            function updateGallery(index) {
+                imageIndex =
+                    (index + dress.images.length) %
+                    dress.images.length;
+
+                dialog.querySelector("#main-dress-image").src =
+                    dress.images[imageIndex];
+
+                dialog.querySelector(".gallery-counter").textContent =
+                    `${imageIndex + 1} / ${dress.images.length}`;
+
+                dialog.querySelectorAll(".gallery-thumbnail")
+                    .forEach((thumbnail, i) => {
+                        thumbnail.classList.toggle(
+                            "active",
+                            i === imageIndex
+                        );
+                    });
+            }
+
+            dialog.querySelector(".gallery-prev")
+                .addEventListener("click", () => {
+                    updateGallery(imageIndex - 1);
                 });
 
-                button.querySelector("img")
-                    .addEventListener("error", () => {
-                        button.hidden = true;
-                    }, { once: true });
-            });
-        }
+            dialog.querySelector(".gallery-next")
+                .addEventListener("click", () => {
+                    updateGallery(imageIndex + 1);
+                });
 
-        renderThumbnails();
+            dialog.querySelectorAll("[data-image]")
+                .forEach(button => {
+                    button.addEventListener("click", () => {
+                        updateGallery(Number(button.dataset.image));
+                    });
+                });
 
-        dialog.querySelector("#gallery-image")
-            .addEventListener("error", event => {
+            let touchStart = 0;
 
-                const failed = activeImages[activeImage];
+            const gallery = dialog.querySelector(".gallery-main");
 
-                activeImages = activeImages.filter(
-                    image => image !== failed
+            gallery.addEventListener("touchstart", event => {
+                touchStart = event.changedTouches[0].clientX;
+            }, { passive: true });
+
+            gallery.addEventListener("touchend", event => {
+                const distance =
+                    event.changedTouches[0].clientX - touchStart;
+
+                if (Math.abs(distance) > 50) {
+                    updateGallery(
+                        imageIndex + (distance < 0 ? 1 : -1)
+                    );
+                }
+            }, { passive: true });
+
+            dialog.querySelector(".modal-close")
+                .addEventListener("click", () => {
+                    dialog.close();
+                });
+
+            updateGallery(0);
+
+            // ======================================
+            // LIVE AVAILABILITY
+            // ======================================
+
+            function isBlocked(date) {
+                return blockedRanges.some(range =>
+                    date >= range.start &&
+                    date <= range.end
+                );
+            }
+
+            function overlapsBooking(start, end) {
+                const cleaningEnd = addDays(end, CLEANING_DAYS);
+
+                return blockedRanges.some(range =>
+                    start <= range.end &&
+                    cleaningEnd >= range.start
+                );
+            }
+
+            function setStatus(message, type = "") {
+                bookingStatus.textContent = message;
+
+                bookingStatus.className =
+                    `booking-status ${type}`;
+            }
+
+            function validateSelection() {
+                bookingButton.disabled = true;
+
+                if (!availabilityReady) {
+                    return false;
+                }
+
+                if (!startDate || !endDate) {
+                    setStatus(
+                        "Please select your collection and return dates."
+                    );
+
+                    return false;
+                }
+
+                if (startDate < today()) {
+                    setStatus(
+                        "Please select a future or current date.",
+                        "error"
+                    );
+
+                    return false;
+                }
+
+                if (endDate < startDate) {
+                    setStatus(
+                        "Return date cannot be before collection.",
+                        "error"
+                    );
+
+                    return false;
+                }
+
+                if (overlapsBooking(startDate, endDate)) {
+                    setStatus(
+                        "These dates overlap an existing booking or cleaning period. Please choose different dates.",
+                        "error"
+                    );
+
+                    return false;
+                }
+
+                setStatus(
+                    "Your selected dates are currently available.",
+                    "success"
                 );
 
-                if (!activeImages.length) {
-                    event.target.removeAttribute("src");
-                    event.target.alt = "Photo unavailable";
-                    dialog.querySelector(".gallery-counter").textContent =
-                        "No photos";
-                    renderThumbnails();
+                bookingButton.disabled = submitting;
+
+                return true;
+            }
+
+            // ======================================
+            // RENDER CALENDAR
+            // ======================================
+
+            function renderCalendar() {
+                const year = calendarMonth.getFullYear();
+                const month = calendarMonth.getMonth();
+
+                calendarTitle.textContent =
+                    calendarMonth.toLocaleDateString("en-AU", {
+                        month: "long",
+                        year: "numeric"
+                    });
+
+                calendarGrid.innerHTML = "";
+
+                const weekdays = [
+                    "Mon", "Tue", "Wed", "Thu",
+                    "Fri", "Sat", "Sun"
+                ];
+
+                weekdays.forEach(day => {
+                    const label = document.createElement("span");
+
+                    label.className = "calendar-weekday";
+                    label.textContent = day;
+
+                    calendarGrid.appendChild(label);
+                });
+
+                const firstDay =
+                    (new Date(year, month, 1).getDay() + 6) % 7;
+
+                const totalDays =
+                    new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDay; i++) {
+                    calendarGrid.appendChild(
+                        document.createElement("span")
+                    );
+                }
+
+                for (let day = 1; day <= totalDays; day++) {
+                    const value = dateString(
+                        new Date(year, month, day)
+                    );
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+                    button.className = "calendar-day";
+                    button.textContent = day;
+                    button.dataset.date = value;
+
+                    button.setAttribute(
+                        "aria-label",
+                        prettyDate(value)
+                    );
+
+                    if (!availabilityReady || submitting) {
+                        button.disabled = true;
+                    }
+
+                    if (value < today()) {
+                        button.classList.add("past");
+                        button.disabled = true;
+                    }
+
+                    if (isBlocked(value)) {
+                        button.classList.add("booked");
+                        button.disabled = true;
+                        button.title = "Unavailable";
+                    }
+
+                    if (
+                        startDate &&
+                        endDate &&
+                        value > startDate &&
+                        value < endDate
+                    ) {
+                        button.classList.add("in-range");
+                    }
+
+                    if (value === startDate || value === endDate) {
+                        button.classList.add("selected");
+                    }
+
+                    button.addEventListener("click", () => {
+                        selectDate(value);
+                    });
+
+                    calendarGrid.appendChild(button);
+                }
+
+                const firstCurrentMonth = new Date(
+                    current.getFullYear(),
+                    current.getMonth(),
+                    1
+                );
+
+                dialog.querySelector("#previous-month").disabled =
+                    calendarMonth <= firstCurrentMonth;
+            }
+
+            // ======================================
+            // DATE SELECTION
+            // ======================================
+
+            function selectDate(value) {
+                if (
+                    !availabilityReady ||
+                    submitting ||
+                    value < today() ||
+                    isBlocked(value)
+                ) {
                     return;
                 }
 
-                activeImage = Math.min(
-                    activeImage,
-                    activeImages.length - 1
-                );
+                enquiryContainer.innerHTML = "";
 
-                renderThumbnails();
-                updateGallery();
-            });
+                if (!startDate || endDate || value < startDate) {
+                    startDate = value;
+                    endDate = "";
+                } else {
+                    endDate = value;
+                }
 
-        dialog.querySelector(".modal-close")
-            .addEventListener("click", () => dialog.close());
-
-        dialog.querySelector(".gallery-prev")
-            .addEventListener("click", () => moveGallery(-1));
-
-        dialog.querySelector(".gallery-next")
-            .addEventListener("click", () => moveGallery(1));
-
-        // Mobile swipe controls
-
-        const gallery = dialog.querySelector(".gallery-main");
-
-        let touchStart = 0;
-
-        gallery.addEventListener("touchstart", event => {
-            touchStart = event.changedTouches[0].clientX;
-        }, { passive: true });
-
-        gallery.addEventListener("touchend", event => {
-
-            const difference =
-                touchStart - event.changedTouches[0].clientX;
-
-            if (Math.abs(difference) > 45) {
-                moveGallery(difference > 0 ? 1 : -1);
+                syncDates();
             }
 
-        }, { passive: true });
+            function syncDates() {
+                startInput.value = startDate;
+                endInput.value = endDate;
+                endInput.min = startDate || today();
 
-        dialog.querySelector("#booking-form")
-            .addEventListener("submit", event => {
-                event.preventDefault();
-                createEnquiry(dress);
+                renderCalendar();
+                validateSelection();
+            }
+
+            startInput.addEventListener("change", () => {
+                startDate = startInput.value;
+
+                if (endDate && endDate < startDate) {
+                    endDate = "";
+                }
+
+                enquiryContainer.innerHTML = "";
+
+                if (startDate) {
+                    const date =
+                        new Date(startDate + "T12:00:00");
+
+                    calendarMonth = new Date(
+                        date.getFullYear(),
+                        date.getMonth(),
+                        1
+                    );
+                }
+
+                syncDates();
             });
 
-        previousOverflow = document.body.style.overflow;
+            endInput.addEventListener("change", () => {
+                endDate = endInput.value;
 
-        dialog.showModal();
+                enquiryContainer.innerHTML = "";
 
-        document.body.style.overflow = "hidden";
-
-        updateGallery();
-    }
-
-    // Open dress using photograph or button
-
-    productGrid.addEventListener("click", event => {
-
-        const trigger = event.target.closest("[data-dress]");
-
-        if (!trigger) return;
-
-        lastTrigger = trigger;
-
-        openDress(Number(trigger.dataset.dress));
-    });
-
-    // Close preview by clicking outside
-
-    dialog.addEventListener("click", event => {
-        if (event.target === dialog) {
-            dialog.close();
-        }
-    });
-
-    dialog.addEventListener("close", () => {
-        document.body.style.overflow = previousOverflow;
-        lastTrigger?.focus();
-        activeDress = null;
-    });
-
-    // Keyboard gallery navigation
-
-    document.addEventListener("keydown", event => {
-
-        if (!dialog.open) return;
-
-        if (event.target.matches("input, textarea, select")) return;
-
-        if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            moveGallery(-1);
-        }
-
-        if (event.key === "ArrowRight") {
-            event.preventDefault();
-            moveGallery(1);
-        }
-    });
-
-    // ==================================================
-    // INSTAGRAM HIRE ENQUIRIES
-    // ==================================================
-
-    async function createEnquiry(dress) {
-
-        const date = dialog.querySelector("#event-date").value;
-        const status = dialog.querySelector("#enquiry-status");
-
-        if (!date || date < localDate()) {
-            status.textContent =
-                "Please select a valid event date.";
-            return;
-        }
-
-        const [year, month, day] = date.split("-");
-
-        const formattedDate = `${day}/${month}/${year}`;
-
-        const message =
-            `Hi The Attire Edit!\n\n` +
-            `I'd love to enquire about hiring the following dress:\n\n` +
-            `Dress: ${dress.name}\n` +
-            `Colour: ${dress.colour}\n` +
-            `Size: ${dress.size}\n` +
-            `Hire price: ${formatPrice(dress.price)} AUD\n` +
-            `Event date: ${formattedDate}\n\n` +
-            `Is this dress available for my event?\n\n` +
-            `Thank you!`;
-
-        status.replaceChildren();
-
-        const instruction = document.createElement("p");
-
-        try {
-            await navigator.clipboard.writeText(message);
-
-            instruction.textContent =
-                "Your enquiry has been copied. Open Instagram and paste it into our DMs.";
-
-        } catch {
-            instruction.textContent =
-                "Copy the message below and send it to us on Instagram.";
-        }
-
-        const messageBox = document.createElement("textarea");
-
-        messageBox.className = "enquiry-message";
-        messageBox.value = message;
-        messageBox.readOnly = true;
-        messageBox.rows = 7;
-        messageBox.setAttribute("aria-label", "Your hire enquiry");
-
-        const instagram = document.createElement("a");
-
-        instagram.href = INSTAGRAM;
-        instagram.target = "_blank";
-        instagram.rel = "noopener noreferrer";
-        instagram.className = "instagram-enquiry";
-        instagram.textContent = "OPEN INSTAGRAM";
-
-        status.append(instruction, messageBox, instagram);
-    }
-
-    // ==================================================
-    // MOBILE NAVIGATION
-    // ==================================================
-
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".navigation");
-
-    function closeMenu() {
-
-        menuToggle?.classList.remove("active");
-        navigation?.classList.remove("active");
-        document.body.classList.remove("menu-open");
-
-        menuToggle?.setAttribute("aria-expanded", "false");
-    }
-
-    menuToggle?.addEventListener("click", () => {
-
-        if (!navigation) return;
-
-        if (window.innerWidth > 768) {
-
-            navigation.scrollIntoView({
-                behavior: "smooth"
+                syncDates();
             });
 
-            return;
-        }
+            dialog.querySelector("#previous-month")
+                .addEventListener("click", () => {
+                    calendarMonth = new Date(
+                        calendarMonth.getFullYear(),
+                        calendarMonth.getMonth() - 1,
+                        1
+                    );
 
-        const open = navigation.classList.toggle("active");
+                    renderCalendar();
+                });
 
-        menuToggle.classList.toggle("active", open);
-        document.body.classList.toggle("menu-open", open);
+            dialog.querySelector("#next-month")
+                .addEventListener("click", () => {
+                    calendarMonth = new Date(
+                        calendarMonth.getFullYear(),
+                        calendarMonth.getMonth() + 1,
+                        1
+                    );
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-    });
+                    renderCalendar();
+                });
 
-    navigation?.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
-    });
+            // ======================================
+            // FETCH BOOKINGS FROM SUPABASE
+            // ======================================
 
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) {
-            closeMenu();
-        }
-    });
+            async function refreshAvailability() {
+                availabilityReady = false;
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && !dialog.open) {
-            closeMenu();
-        }
-    });
+                startInput.disabled = true;
+                endInput.disabled = true;
+                bookingButton.disabled = true;
 
-    // ==================================================
-    // SCROLL ANIMATIONS
-    // ==================================================
+                liveStatus.textContent = "Checking...";
 
-    const revealElements = document.querySelectorAll(
-        ".reveal, .section-heading, .step, .about"
-    );
+                renderCalendar();
 
-    if (
-        "IntersectionObserver" in window &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+                try {
+                    const ranges =
+                        await loadAvailability(dress.id);
 
-        const observer = new IntersectionObserver(entries => {
+                    if (session !== activeSession) return false;
 
-            entries.forEach(entry => {
+                    blockedRanges = ranges;
 
-                if (entry.isIntersecting) {
+                    availabilityReady = true;
 
-                    entry.target.classList.add("visible");
+                    startInput.disabled = submitting;
+                    endInput.disabled = submitting;
 
-                    observer.unobserve(entry.target);
+                    liveStatus.textContent = "Live calendar";
+
+                    renderCalendar();
+                    validateSelection();
+
+                    return true;
+
+                } catch (error) {
+                    if (session !== activeSession) return false;
+
+                    availabilityReady = false;
+
+                    liveStatus.textContent = "Unable to check";
+
+                    setStatus(
+                        "Availability could not be loaded. Please refresh the page and try again.",
+                        "error"
+                    );
+
+                    console.error(
+                        "Availability error:",
+                        error
+                    );
+
+                    renderCalendar();
+
+                    return false;
+                }
+            }
+
+            // ======================================
+            // BOOKING ENQUIRY
+            // ======================================
+
+            bookingButton.addEventListener("click", async () => {
+                if (submitting || !validateSelection()) {
+                    return;
+                }
+
+                submitting = true;
+
+                bookingButton.disabled = true;
+                bookingButton.textContent = "CHECKING DATES...";
+
+                enquiryContainer.innerHTML = "";
+
+                try {
+                    const loaded = await refreshAvailability();
+
+                    if (session !== activeSession) return;
+
+                    if (!loaded || !validateSelection()) {
+                        return;
+                    }
+
+                    const message = [
+                        "Hi The Attire Edit!",
+                        "",
+                        "I would like to enquire about hiring:",
+                        "",
+                        `Dress: ${dress.name}`,
+                        `Colour: ${dress.colour}`,
+                        `Size: ${dress.size}`,
+                        `Hire price: ${formatPrice(dress.price)} AUD`,
+                        "",
+                        `Collection: ${prettyDate(startDate)}`,
+                        `Return: ${prettyDate(endDate)}`,
+                        "",
+                        "Could you please confirm my booking?"
+                    ].join("\n");
+
+                    enquiryContainer.innerHTML = `
+                        <p class="booking-note">
+                            Copy your enquiry and send it to us
+                            on Instagram to request confirmation.
+                        </p>
+
+                        <textarea
+                            class="enquiry-message"
+                            readonly
+                            aria-label="Booking enquiry"
+                        ></textarea>
+
+                        <button
+                            type="button"
+                            class="product-button"
+                            id="copy-enquiry"
+                        >
+                            COPY ENQUIRY
+                        </button>
+
+                        <a
+                            href="${INSTAGRAM}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="primary-button booking-button"
+                        >
+                            OPEN INSTAGRAM
+                        </a>
+                    `;
+
+                    enquiryContainer.querySelector("textarea")
+                        .value = message;
+
+                    const copyButton =
+                        enquiryContainer.querySelector("#copy-enquiry");
+
+                    copyButton.addEventListener("click", async () => {
+                        try {
+                            await navigator.clipboard.writeText(
+                                message
+                            );
+
+                            copyButton.textContent = "COPIED";
+
+                        } catch {
+                            const textarea =
+                                enquiryContainer.querySelector("textarea");
+
+                            textarea.focus();
+                            textarea.select();
+
+                            copyButton.textContent =
+                                "SELECTED — COPY TEXT";
+                        }
+                    });
+
+                    setStatus(
+                        "Dates are currently available. Send your enquiry to request confirmation. No reservation has been created.",
+                        "success"
+                    );
+
+                } finally {
+                    if (session === activeSession) {
+                        submitting = false;
+
+                        bookingButton.textContent =
+                            "REQUEST TO BOOK";
+
+                        startInput.disabled = !availabilityReady;
+                        endInput.disabled = !availabilityReady;
+
+                        bookingButton.disabled =
+                            !availabilityReady ||
+                            !startDate ||
+                            !endDate ||
+                            startDate < today() ||
+                            endDate < startDate ||
+                            overlapsBooking(startDate, endDate);
+
+                        renderCalendar();
+                    }
                 }
             });
 
-        }, {
-            threshold: 0.05
-        });
+            renderCalendar();
+            refreshAvailability();
+        }
 
-        revealElements.forEach(element => {
-            element.classList.add("reveal");
-            observer.observe(element);
-        });
+        // ==========================================
+        // MOBILE NAVIGATION
+        // ==========================================
 
-    } else {
+        const menuToggle =
+            document.querySelector(".menu-toggle");
 
-        revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
+        const navigation =
+            document.querySelector(".navigation");
+
+        if (menuToggle && navigation) {
+            menuToggle.addEventListener("click", () => {
+                const expanded =
+                    menuToggle.getAttribute("aria-expanded") === "true";
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(!expanded)
+                );
+
+                navigation.classList.toggle("active", !expanded);
+                navigation.classList.toggle("open", !expanded);
+                menuToggle.classList.toggle("active", !expanded);
+            });
+
+            navigation.querySelectorAll("a")
+                .forEach(link => {
+                    link.addEventListener("click", () => {
+                        navigation.classList.remove("active", "open");
+
+                        menuToggle.classList.remove("active");
+
+                        menuToggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                    });
+                });
+        }
+
+        // ==========================================
+        // SMOOTH SCROLLING
+        // ==========================================
+
+        document.querySelectorAll('a[href^="#"]')
+            .forEach(link => {
+                link.addEventListener("click", event => {
+                    const id = link.getAttribute("href").slice(1);
+
+                    const target = document.getElementById(id);
+
+                    if (!target) return;
+
+                    event.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                });
+            });
+
+        // ==========================================
+        // START WEBSITE
+        // ==========================================
+
+        renderDresses();
+
+        console.log("THE ATTIRE EDIT — Version 2.2");
+        console.log(`${dresses.length} dresses successfully loaded.`);
+        console.log("Live availability calendar enabled.");
     }
 
-    // ==================================================
-    // START WEBSITE
-    // ==================================================
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiseWebsite
+        );
+    } else {
+        initialiseWebsite();
+    }
 
-    renderProducts(dresses);
-
-    console.log(
-        "THE ATTIRE EDIT — Version 2.0"
-    );
-
-    console.log(
-        `${dresses.length} dresses successfully loaded.`
-    );
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded",
-        initialiseWebsite
-    );
-} else {
-    initialiseWebsite();
-}
+})();
