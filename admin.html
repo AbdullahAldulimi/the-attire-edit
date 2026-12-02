@@ -1,1 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>The Attire Edit | Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <section id="login-screen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="brand">
+                <span>THE</span>
+                <h1>ATTIRE EDIT</h1>
+            </div>
+
+            <p class="subtitle">PRIVATE ADMINISTRATION</p>
+
+            <h2>Welcome back.</h2>
+
+            <p>Sign in to manage your business.</p>
+
+            <form id="login-form">
+
+                <label for="email">EMAIL ADDRESS</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">PASSWORD</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    SIGN IN
+                </button>
+
+                <p id="login-error" role="alert"></p>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                Return to website
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="dashboard" class="dashboard" hidden>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <span>THE</span>
+                <h2>ATTIRE EDIT</h2>
+                <p>ADMINISTRATION</p>
+            </div>
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav class="admin-navigation">
+
+                <button class="nav-item active" data-page="overview">
+                    Overview
+                </button>
+
+                <button class="nav-item" data-page="bookings">
+                    Bookings
+                </button>
+
+                <button class="nav-item" data-page="calendar">
+                    Availability Calendar
+                </button>
+
+                <button class="nav-item" data-page="dresses">
+                    Dress Collection
+                </button>
+
+                <button class="nav-item" data-page="customers">
+                    Customers
+                </button>
+
+                <button class="nav-item" data-page="revenue">
+                    Revenue
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="index.html" target="_blank" rel="noopener">
+                    View Website
+                </a>
+
+                <button id="logout-button">
+                    Sign Out
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button id="mobile-menu" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+                <div>
+                    <p class="eyebrow">THE ATTIRE EDIT</p>
+                    <h2 id="page-title">Overview</h2>
+                </div>
+
+                <div class="admin-profile">
+                    <span class="status-dot"></span>
+                    <span id="admin-email">Administrator</span>
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="page-overview" class="admin-page">
+
+                <div class="welcome-banner">
+
+                    <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+
+                    <h1>Welcome back.</h1>
+
+                    <p>Manage your collection and upcoming occasions.</p>
+
+                    <button id="quick-booking-button">
+                        + NEW BOOKING
+                    </button>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total Dresses</p>
+                        <h2 id="total-dresses">—</h2>
+                        <span>Collection inventory</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Confirmed Bookings</p>
+                        <h2 id="active-bookings">—</h2>
+                        <span>Upcoming hires</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Pending Requests</p>
+                        <h2 id="pending-bookings">—</h2>
+                        <span>Awaiting confirmation</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Total Hire Revenue</p>
+                        <h2 id="total-revenue">—</h2>
+                        <span>Confirmed hire value</span>
+                    </article>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Upcoming Bookings</h2>
+
+                        <button data-open-page="bookings">
+                            View all
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Dress</th>
+                                    <th>Collection</th>
+                                    <th>Return</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="upcoming-bookings"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BOOKINGS -->
+
+            <section id="page-bookings" class="admin-page" hidden>
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Bookings</h1>
+                        <p>Manage all dress hire reservations.</p>
+                    </div>
+
+                    <button id="new-booking-button">
+                        + NEW BOOKING
+                    </button>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <input
+                            id="booking-search"
+                            type="search"
+                            placeholder="Search bookings..."
+                        >
+
+                        <select id="booking-filter">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Dress</th>
+                                    <th>Collection</th>
+                                    <th>Return</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookings-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- AVAILABILITY CALENDAR -->
+
+            <section id="page-calendar" class="admin-page" hidden>
+
+                <div class="page-heading">
+                    <h1>Availability Calendar</h1>
+                    <p>View reserved and available dates.</p>
+                </div>
+
+                <div class="panel">
+
+                    <label for="calendar-dress">SELECT DRESS</label>
+
+                    <select id="calendar-dress"></select>
+
+                    <div class="calendar-header">
+
+                        <button id="previous-month">
+                            ←
+                        </button>
+
+                        <h2 id="calendar-month"></h2>
+
+                        <button id="next-month">
+                            →
+                        </button>
+
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+
+                    <div id="calendar-grid" class="calendar-grid"></div>
+
+                    <div class="calendar-legend">
+                        <span>● Available</span>
+                        <span>● Booked</span>
+                        <span>● Cleaning</span>
+                        <span>● Past date</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DRESS COLLECTION -->
+
+            <section id="page-dresses" class="admin-page" hidden>
+
+                <div class="page-heading">
+
+                    <div>
+                        <h1>Dress Collection</h1>
+                        <p>Manage your designer inventory.</p>
+                    </div>
+
+                    <button id="add-dress-button">
+                        + ADD DRESS
+                    </button>
+
+                </div>
+
+                <input
+                    id="dress-search"
+                    type="search"
+                    placeholder="Search collection..."
+                >
+
+                <div id="admin-dress-grid" class="dress-grid"></div>
+
+            </section>
+
+
+            <!-- CUSTOMERS -->
+
+            <section id="page-customers" class="admin-page" hidden>
+
+                <div class="page-heading">
+                    <h1>Customers</h1>
+                    <p>Manage customer information and hire history.</p>
+                </div>
+
+                <div class="panel">
+
+                    <input
+                        type="search"
+                        id="customer-search"
+                        placeholder="Search customers..."
+                    >
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Bookings</th>
+                                    <th>Hire Value</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="customers-table"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REVENUE -->
+
+            <section id="page-revenue" class="admin-page" hidden>
+
+                <div class="page-heading">
+                    <h1>Revenue</h1>
+                    <p>Monitor your dress hire performance.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Total Hire Value</p>
+                        <h2 id="revenue-all">—</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>This Month</p>
+                        <h2 id="revenue-month">—</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Completed Hires</p>
+                        <h2 id="completed-hires">—</h2>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Average Hire Value</p>
+                        <h2 id="average-booking">—</h2>
+                    </article>
+
+                </div>
+
+                <div class="panel">
+
+                    <h2>Collection Performance</h2>
+
+                    <div id="revenue-breakdown"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- NEW BOOKING MODAL -->
+
+    <dialog id="booking-modal" class="modal">
+
+        <div class="modal-heading">
+
+            <h2>Create Booking</h2>
+
+            <button type="button" data-close-modal="booking-modal">
+                ×
+            </button>
+
+        </div>
+
+        <form id="booking-form">
+
+            <label for="booking-dress">DRESS</label>
+            <select id="booking-dress" required></select>
+
+            <label for="customer-name">CUSTOMER NAME</label>
+            <input id="customer-name" type="text" required>
+
+            <label for="customer-email">EMAIL</label>
+            <input id="customer-email" type="email">
+
+            <label for="customer-phone">PHONE NUMBER</label>
+            <input id="customer-phone" type="tel">
+
+            <label for="start-date">COLLECTION DATE</label>
+            <input id="start-date" type="date" required>
+
+            <label for="end-date">RETURN DATE</label>
+            <input id="end-date" type="date" required>
+
+            <label for="cleaning-days">CLEANING DAYS</label>
+            <input id="cleaning-days" type="number" min="0" value="1" required>
+
+            <label for="booking-price">HIRE PRICE (AUD)</label>
+            <input id="booking-price" type="number" min="0" step="0.01" required>
+
+            <label for="booking-status">STATUS</label>
+
+            <select id="booking-status">
+                <option value="confirmed">Confirmed</option>
+                <option value="pending">Pending</option>
+            </select>
+
+            <label for="booking-notes">NOTES</label>
+            <textarea id="booking-notes" rows="3"></textarea>
+
+            <p id="booking-error" role="alert"></p>
+
+            <button type="submit">
+                SAVE BOOKING
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- EDIT DRESS MODAL -->
+
+    <dialog id="dress-modal" class="modal">
+
+        <div class="modal-heading">
+
+            <h2 id="dress-modal-title">Edit Dress</h2>
+
+            <button type="button" data-close-modal="dress-modal">
+                ×
+            </button>
+
+        </div>
+
+        <form id="dress-form">
+
+            <input id="dress-id" type="hidden">
+
+            <label for="dress-name">DRESS NAME</label>
+            <input id="dress-name" type="text" required>
+
+            <label for="dress-colour">COLOUR</label>
+            <input id="dress-colour" type="text">
+
+            <label for="dress-size">SIZE</label>
+            <input id="dress-size" type="text" required>
+
+            <label for="dress-price">HIRE PRICE (AUD)</label>
+            <input id="dress-price" type="number" min="0" step="0.01" required>
+
+            <label for="dress-image">IMAGE PATH</label>
+            <input id="dress-image" type="text">
+
+            <label for="dress-active">VISIBILITY</label>
+
+            <select id="dress-active">
+                <option value="true">Visible</option>
+                <option value="false">Hidden</option>
+            </select>
+
+            <p id="dress-error" role="alert"></p>
+
+            <button type="submit">
+                SAVE DRESS
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <div id="toast" role="status" hidden></div>
+
+    <div id="loading-overlay" hidden>
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+</body>
+</html>
