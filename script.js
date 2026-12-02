@@ -24,32 +24,15 @@
     const placeholder = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#e9e0d4"/><text x="150" y="200" text-anchor="middle" fill="#51483e" font-size="16">Photo coming soon</text></svg>');
 
     function imageURL(path) {
-   function imageURL(path) {
-    if (typeof path !== "string" || !path.trim()) {
-        return null;
+        if (typeof path !== "string" || !path.trim()) return null;
+        try {
+            const url = new URL(path, location.href);
+            const localImage = url.origin === location.origin && ["http:", "https:"].includes(url.protocol);
+            const storageImage = url.origin === "https://zrcpioweapkrppuofhjn.supabase.co" && url.pathname.startsWith("/storage/v1/object/public/dress-images/");
+            return localImage || storageImage ? url.href : null;
+        } catch { return null; }
     }
 
-    try {
-        const url = new URL(path, location.href);
-
-        const localImage =
-            url.origin === location.origin &&
-            ["http:", "https:"].includes(url.protocol);
-
-        const storageImage =
-            url.origin === "https://zrcpioweapkrppuofhjn.supabase.co" &&
-            url.pathname.startsWith(
-                "/storage/v1/object/public/dress-images/"
-            );
-
-        return localImage || storageImage
-            ? url.href
-            : null;
-
-    } catch {
-        return null;
-    }
-}
     async function loadCatalogue() {
         const client = window.supabase.createClient(
             "https://zrcpioweapkrppuofhjn.supabase.co",
