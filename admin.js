@@ -760,6 +760,28 @@ function safeImage(path) {
     try {
         const url = new URL(path, location.href);
 
+        const localImage =
+            url.origin === location.origin &&
+            ["http:", "https:"].includes(url.protocol);
+
+        const storageImage =
+            url.origin === "https://zrcpioweapkrppuofhjn.supabase.co" &&
+            url.pathname.startsWith(
+                "/storage/v1/object/public/dress-images/"
+            );
+
+        if (localImage || storageImage) {
+            return safe(url.href);
+        }
+    } catch {}
+
+    return "";
+}
+    if (!path) return "";
+
+    try {
+        const url = new URL(path, location.href);
+
         if (
             url.origin === location.origin &&
             ["http:", "https:"].includes(url.protocol)
