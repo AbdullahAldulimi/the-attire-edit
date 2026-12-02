@@ -1,5 +1,5 @@
 // ==================================================
-// THE ATTIRE EDIT — VERSION 2.2
+// THE ATTIRE EDIT — VERSION 3.0
 // Full catalogue and live availability
 // ==================================================
 
@@ -9,47 +9,43 @@
     const INSTAGRAM =
         "https://www.instagram.com/theattire.edit/";
 
-    const IMAGE_PATH = "assets/images/";
     const CLEANING_DAYS = 1;
 
     // ==============================================
     // DRESS COLLECTION
     // ==============================================
 
-    const dresses = [
-        [1, "Agnetha Maxi", "Leopard", "XS", 70, "agnetha-maxi", 3],
-        [2, "Ella Maxi", "Olive Green", "XS", 110, "lia-maxi", 4],
-        [3, "Gia Maxi", "Cherry Lacquer", "S", 80, "gia-maxi", 3],
-        [4, "Veneda Maxi", "Cherry Lacquer", "XS", 65, "burgundy-halter-maxi", 3],
-        [5, "Junipia Maxi", "Chocolate", "S", 60, "junipia-maxi", 3],
-        [6, "Tamara Maxi", "Burgundy", "S", 115, "red-patterned-corset-maxi", 3],
-        [7, "The Cinched Lace Corset Maxi", "Yellow", "6", 50, "yellow-corset-maxi", 3],
-        [8, "Sandra Corset Maxi", "Leopard", "6", 50, "leopard-corset-maxi", 3],
-        [9, "Sandra Corset Plunge Mini", "Brown", "8", 40, "sandra-plunge-mini", 3],
-        [10, "Sandra Corset Mini", "Brown", "10", 40, "sandra-mini", 3],
-        [11, "Delilah Maxi", "Blush", "M", 50, "delilah-maxi", 4],
-        [12, "Jovanna Mini", "Plum Brown", "S", 40, "asymmetric-mini", 3],
-        [13, "Oxa Eliana Corset", "White", "XS–S", 450, "eliana-corset", 3],
-        [14, "Oxa Elle Corset", "Blue", "XS–S", 320, "ele-corset", 3],
-        [15, "Sana The Label Rosalie", "Burgundy", "S–M", 95, "rosalie", 3],
-        [16, "Off Shoulder Diamanté Maxi", "Grey", "XXS–XS", 85, "diamante-maxi", 3],
-        [17, "Kody Satin Lace Asymmetrical Maxi", "Green", "6", 63, "green-asymmetric-maxi", 3],
-        [18, "Strapless Bodice Maxi", "Red", "6", 70, "red-strapless-maxi", 3],
-        [19, "Camilla Waistband Sisi Society Maxi", "Multicolour", "XXS", 250, "camilla-maxi", 5],
-        [20, "Rosii Maxi", "Cream", "XL", 50, "rosi-maxi", 3]
-    ].map(([id, name, colour, size, price, file, photos]) => ({
-        id,
-        name,
-        colour,
-        size,
-        price,
-        file,
-        images: Array.from(
-            { length: photos },
-            (_, i) =>
-                `${IMAGE_PATH}${file}${i === 0 ? "" : "-" + (i + 1)}.jpg`
-        )
-    }));
+    let dresses = [];
+
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+
+    const placeholder = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#e9e0d4"/><text x="150" y="200" text-anchor="middle" fill="#51483e" font-size="16">Photo coming soon</text></svg>');
+
+    function imageURL(path) {
+        if (typeof path !== "string" || !path.trim()) return null;
+        try {
+            const url = new URL(path, location.href);
+            return url.origin === location.origin && ["http:", "https:"].includes(url.protocol) ? url.href : null;
+        } catch { return null; }
+    }
+
+    async function loadCatalogue() {
+        const client = window.supabase.createClient(
+            "https://zrcpioweapkrppuofhjn.supabase.co",
+            "sb_publishable_ES0a2l8Z9xws5pKa8oxtdA_Cx7M2Nzl",
+            { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+        );
+        const { data, error } = await client.from("dresses")
+            .select("id,name,colour,size,price,image_path,images")
+            .eq("active", true).order("id");
+        if (error) throw error;
+        dresses = data.map(row => {
+            const images = [...new Set([row.image_path, ...(Array.isArray(row.images) ? row.images : [])].map(imageURL).filter(Boolean))];
+            return { id: Number(row.id), name: row.name, colour: row.colour || "Unspecified", size: row.size, price: Number(row.price), images: images.length ? images : [placeholder] };
+        });
+    }
 
     // ==============================================
     // HELPERS
@@ -59,7 +55,8 @@
         return new Intl.NumberFormat("en-AU", {
             style: "currency",
             currency: "AUD",
-            maximumFractionDigits: 0
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
         }).format(price);
     }
 
@@ -560,7 +557,7 @@
     // INITIALISE WEBSITE
     // ==============================================
 
-    function initialiseWebsite() {
+    async function initialiseWebsite() {
         const grid = document.getElementById("product-grid");
 
         if (!grid) {
@@ -569,6 +566,14 @@
         }
 
         installStyles();
+        grid.textContent = "Loading the collection...";
+        try {
+            await loadCatalogue();
+        } catch (error) {
+            console.error("Catalogue error:", error);
+            grid.textContent = "Unable to load the collection. Please refresh to try again.";
+            return;
+        }
 
         // ==========================================
         // SEARCH AND FILTERS
@@ -593,14 +598,14 @@
             <select id="size-filter" aria-label="Filter by size">
                 <option value="">All sizes</option>
                 ${sizes.map(size =>
-                    `<option value="${size}">${size}</option>`
+                    `<option value="${escapeHTML(size)}">${escapeHTML(size)}</option>`
                 ).join("")}
             </select>
 
             <select id="colour-filter" aria-label="Filter by colour">
                 <option value="">All colours</option>
                 ${colours.map(colour =>
-                    `<option value="${colour}">${colour}</option>`
+                    `<option value="${escapeHTML(colour)}">${escapeHTML(colour)}</option>`
                 ).join("")}
             </select>
 
@@ -694,11 +699,11 @@
                             type="button"
                             class="product-image-button"
                             data-dress="${dress.id}"
-                            aria-label="View ${dress.name}"
+                            aria-label="View ${escapeHTML(dress.name)}"
                         >
                             <img
-                                src="${dress.images[0]}"
-                                alt="${dress.name}"
+                                src="${escapeHTML(dress.images[0])}"
+                                alt="${escapeHTML(dress.name)}"
                                 loading="lazy"
                             >
                         </button>
@@ -710,10 +715,10 @@
                             THE ATTIRE EDIT
                         </p>
 
-                        <h3>${dress.name}</h3>
+                        <h3>${escapeHTML(dress.name)}</h3>
 
                         <p class="product-size">
-                            ${dress.colour} · Size ${dress.size}
+                            ${escapeHTML(dress.colour)} · Size ${escapeHTML(dress.size)}
                         </p>
 
                         <p class="product-price">
@@ -818,8 +823,8 @@
 
                             <img
                                 id="main-dress-image"
-                                src="${dress.images[0]}"
-                                alt="${dress.name}"
+                                src="${escapeHTML(dress.images[0])}"
+                                alt="${escapeHTML(dress.name)}"
                             >
 
                             <button
@@ -847,7 +852,7 @@
                                     data-image="${i}"
                                     aria-label="View photo ${i + 1}"
                                 >
-                                    <img src="${image}" alt="${dress.name} photo ${i + 1}">
+                                    <img src="${escapeHTML(image)}" alt="${escapeHTML(dress.name)} photo ${i + 1}">
                                 </button>
                             `).join("")}
 
@@ -859,7 +864,7 @@
 
                         <p class="eyebrow">THE ATTIRE EDIT</p>
 
-                        <h2>${dress.name}</h2>
+                        <h2>${escapeHTML(dress.name)}</h2>
 
                         <p class="modal-price">
                             ${formatPrice(dress.price)} AUD / Hire
@@ -869,12 +874,12 @@
 
                             <div class="detail-row">
                                 <span>Colour</span>
-                                <span>${dress.colour}</span>
+                                <span>${escapeHTML(dress.colour)}</span>
                             </div>
 
                             <div class="detail-row">
                                 <span>Size</span>
-                                <span>${dress.size}</span>
+                                <span>${escapeHTML(dress.size)}</span>
                             </div>
 
                             <div class="detail-row">
@@ -1636,7 +1641,7 @@
 
         renderDresses();
 
-        console.log("THE ATTIRE EDIT — Version 2.2");
+        console.log("THE ATTIRE EDIT — Version 3.0");
         console.log(`${dresses.length} dresses successfully loaded.`);
         console.log("Live availability calendar enabled.");
     }
