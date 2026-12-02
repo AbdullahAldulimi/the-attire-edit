@@ -11,9 +11,54 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Updated homepage photograph */
+
+        .hero-image {
+            position: relative;
+            background-image: none !important;
+            background-color: #300609 !important;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .hero-image .hero-photo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: 580px;
+            object-fit: contain !important;
+            object-position: center;
+            transform: translateY(15px);
+        }
+
+        @media (max-width: 768px) {
+            .hero-image {
+                width: 100%;
+                height: auto !important;
+                min-height: 0 !important;
+                aspect-ratio: auto !important;
+                padding: 20px 15px 30px;
+            }
+
+            .hero-image .hero-photo {
+                width: 100%;
+                height: auto;
+                max-height: none;
+                transform: translateY(5px);
+            }
+        }
+    </style>
+
     <script src="script.js" defer></script>
 </head>
 
@@ -25,7 +70,9 @@
 
     <header class="header">
 
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <button class="menu-toggle"
+                aria-label="Open menu"
+                aria-expanded="false">
             <span></span>
             <span></span>
         </button>
@@ -36,11 +83,23 @@
             <span class="brand-edit">EDIT</span>
         </a>
 
-        <a href="#collection" class="bag" aria-label="Browse collection">
-            <svg width="24" height="26" viewBox="0 0 24 26" fill="none">
-                <path d="M3 8H21L22 25H2L3 8Z" stroke="currentColor"/>
-                <path d="M8 10V5A4 4 0 0 1 16 5V10" stroke="currentColor"/>
+        <a href="#collection"
+           class="bag"
+           aria-label="Browse collection">
+
+            <svg width="24"
+                 height="26"
+                 viewBox="0 0 24 26"
+                 fill="none">
+
+                <path d="M3 8H21L22 25H2L3 8Z"
+                      stroke="currentColor"/>
+
+                <path d="M8 10V5A4 4 0 0 1 16 5V10"
+                      stroke="currentColor"/>
+
             </svg>
+
         </a>
 
     </header>
@@ -54,78 +113,144 @@
 
     <main>
 
+        <!-- HOMEPAGE -->
+
         <section class="hero">
 
-            <div class="hero-image" style="background-image: url('assets/images/hero.jpg?v=3'); background-size: contain; background-position: center; background-repeat: no-repeat; background-color: #300609;"></div>
+            <div class="hero-image">
+
+                <img
+                    class="hero-photo"
+                    src="assets/images/hero.jpg?v=4"
+                    alt="The Attire Edit — Bookings Are Now Open"
+                    fetchpriority="high"
+                >
+
+            </div>
 
             <div class="hero-content">
-                <p class="eyebrow">THE OCCASION COLLECTION</p>
 
-                <h1>An outfit for<br>every occasion.</h1>
+                <p class="eyebrow">
+                    THE OCCASION COLLECTION
+                </p>
 
-                <p>Designer pieces. Unforgettable moments.</p>
+                <h1>
+                    An outfit for<br>
+                    every occasion.
+                </h1>
+
+                <p>
+                    Designer pieces. Unforgettable moments.
+                </p>
 
                 <a href="#collection" class="primary-button">
                     EXPLORE THE EDIT
                 </a>
+
             </div>
 
         </section>
+
+        <!-- DRESS COLLECTION -->
 
         <section class="collection" id="collection">
 
             <div class="section-heading">
-                <p class="eyebrow">CURATED FOR YOU</p>
+
+                <p class="eyebrow">
+                    CURATED FOR YOU
+                </p>
+
                 <h2>The Latest Edit</h2>
-                <p>Discover your next unforgettable look.</p>
+
+                <p>
+                    Discover your next unforgettable look.
+                </p>
+
             </div>
 
             <div class="product-grid" id="product-grid">
-                <!-- Dresses will be loaded by JavaScript -->
+                <!-- All 20 dresses loaded by JavaScript -->
             </div>
 
         </section>
 
+        <!-- HOW TO HIRE -->
+
         <section class="how-it-works" id="how-it-works">
 
-            <p class="eyebrow">EFFORTLESS DRESS HIRE</p>
+            <p class="eyebrow">
+                EFFORTLESS DRESS HIRE
+            </p>
+
             <h2>How It Works</h2>
 
             <div class="steps">
 
                 <article class="step">
+
                     <span>01</span>
+
                     <h3>Browse</h3>
-                    <p>Discover our curated collection.</p>
+
+                    <p>
+                        Discover our curated collection.
+                    </p>
+
                 </article>
 
                 <article class="step">
+
                     <span>02</span>
+
                     <h3>Book</h3>
-                    <p>Choose your dress and event date.</p>
+
+                    <p>
+                        Choose your dress and event date.
+                    </p>
+
                 </article>
 
                 <article class="step">
+
                     <span>03</span>
+
                     <h3>Collect</h3>
-                    <p>Arrange collection of your dress.</p>
+
+                    <p>
+                        Arrange collection of your dress.
+                    </p>
+
                 </article>
 
                 <article class="step">
+
                     <span>04</span>
+
                     <h3>Return</h3>
-                    <p>Return your dress as agreed.</p>
+
+                    <p>
+                        Return your dress as agreed.
+                    </p>
+
                 </article>
 
             </div>
 
         </section>
 
+        <!-- ABOUT THE ATTIRE EDIT -->
+
         <section class="about" id="about">
 
-            <p class="eyebrow">THE ATTIRE EDIT</p>
+            <p class="eyebrow">
+                THE ATTIRE EDIT
+            </p>
 
-            <h2>Every occasion deserves<br>something special.</h2>
+            <h2>
+                Every occasion deserves<br>
+                something special.
+            </h2>
 
             <p>
                 A curated collection of beautiful pieces
@@ -136,12 +261,16 @@
                target="_blank"
                rel="noopener noreferrer"
                class="primary-button">
+
                 FOLLOW OUR INSTAGRAM
+
             </a>
 
         </section>
 
     </main>
+
+    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -150,9 +279,19 @@
         <p>THE EDIT FOR EVERY OCCASION</p>
 
         <div class="footer-links">
-            <a href="#collection">Collection</a>
-            <a href="#how-it-works">How to Hire</a>
-            <a href="https://www.instagram.com/theattire.edit/">Instagram</a>
+
+            <a href="#collection">
+                Collection
+            </a>
+
+            <a href="#how-it-works">
+                How to Hire
+            </a>
+
+            <a href="https://www.instagram.com/theattire.edit/">
+                Instagram
+            </a>
+
         </div>
 
         <p class="copyright">
