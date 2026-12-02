@@ -1053,8 +1053,16 @@ function openDressModal(dress = null) {
     $("dress-size").value = dress?.size ?? "";
     $("dress-price").value = dress?.price ?? "";
 
-    $("dress-image").value =
-        dress?.image ?? dress?.image_path ?? "";
+    dressPhotos = [...new Set([
+    dress?.image_path || dress?.image,
+    ...(dress?.images || [])
+].filter(path => path && safeImage(path)))];
+
+$("photo-error").textContent = "";
+$("upload-progress").hidden = true;
+$("upload-progress-bar").style.width = "0%";
+
+renderPhotoPreviews();
 
     $("dress-active").value =
         String(dress?.active ?? true);
