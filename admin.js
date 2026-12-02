@@ -777,21 +777,6 @@ function safeImage(path) {
 
     return "";
 }
-    if (!path) return "";
-
-    try {
-        const url = new URL(path, location.href);
-
-        if (
-            url.origin === location.origin &&
-            ["http:", "https:"].includes(url.protocol)
-        ) {
-            return safe(url.href);
-        }
-    } catch {}
-
-    return "";
-}
 
 function renderDresses() {
     const search = $("dress-search")
