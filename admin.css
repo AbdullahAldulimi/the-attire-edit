@@ -975,4 +975,213 @@ td button:hover {
         transition-duration: 0.01ms !important;
     }
 }
+/* ========================================
+   PREMIUM PHOTO MANAGER
+======================================== */
 
+#dress-modal {
+    width: min(720px, 94vw);
+}
+
+.photo-manager {
+    margin: 25px 0;
+    padding: 22px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.photo-manager-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.photo-manager-heading h3 {
+    font-size: 28px;
+    color: var(--burgundy);
+}
+
+#photo-count {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.photo-description {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.photo-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.photo-preview-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.photo-preview-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.photo-label {
+    display: block;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.photo-preview-card:first-child {
+    border: 2px solid var(--burgundy);
+}
+
+.photo-preview-card:first-child .photo-label {
+    background: var(--burgundy);
+    color: white;
+}
+
+.photo-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+.photo-actions button {
+    width: 100%;
+    padding: 8px 4px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--burgundy);
+}
+
+.photo-actions button:hover {
+    background: var(--burgundy);
+    color: white;
+}
+
+.photo-drop-zone {
+    border: 1.5px dashed #c9b8ae;
+    border-radius: 6px;
+    padding: 30px 15px;
+    text-align: center;
+    background: var(--white);
+    transition: all 0.2s ease;
+}
+
+.photo-drop-zone.dragging {
+    border-color: var(--burgundy);
+    background: #eee1e5;
+}
+
+.upload-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--burgundy);
+    font-size: 28px;
+}
+
+.photo-drop-zone h3 {
+    font-size: 26px;
+    color: var(--burgundy);
+}
+
+.photo-drop-zone p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 8px 0 18px;
+}
+
+#browse-photos {
+    padding: 12px 24px;
+    border: none;
+    background: var(--burgundy);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    border-radius: 3px;
+}
+
+#browse-photos:hover {
+    background: var(--burgundy-dark);
+}
+
+.photo-drop-zone small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+#upload-progress {
+    margin-top: 20px;
+}
+
+.upload-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #e3d8d0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#upload-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--burgundy);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+#upload-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#photo-error {
+    color: #a12b3d;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@media (max-width: 500px) {
+    .photo-manager {
+        padding: 14px;
+    }
+
+    .photo-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .photo-manager-heading h3 {
+        font-size: 24px;
+    }
+
+    .photo-drop-zone {
+        padding: 25px 10px;
+    }
+}
