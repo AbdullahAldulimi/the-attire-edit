@@ -1107,11 +1107,11 @@ $("dress-form").addEventListener("submit", async event => {
         dress.color = $("dress-colour").value.trim();
     }
 
-    if ("image" in example) {
-        dress.image = $("dress-image").value.trim();
-    } else if ("image_path" in example) {
-        dress.image_path = $("dress-image").value.trim();
-    }
+    if (uploadingPhotos) return;
+
+dress.colour = $("dress-colour").value.trim();
+dress.image_path = dressPhotos[0] || "";
+dress.images = [...dressPhotos];
 
     const button = event.target.querySelector(
         'button[type="submit"]'
